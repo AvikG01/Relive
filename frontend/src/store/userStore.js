@@ -2,7 +2,7 @@
 import { create } from "zustand";
 import axios from "axios";
 
-const userStore = create((set, get) => ({
+const userStore = create((set) => ({
   isLoading: false,
   error: null,
   message: null,
@@ -19,7 +19,10 @@ const userStore = create((set, get) => ({
         { headers: { "Content-Type": "application/json" } }
       );
 
-      const { user, accessToken, refreshToken } = response.data.data;
+      const payload = response.data.data;
+      const user = payload?.user || payload;
+      const accessToken = payload?.accessToken;
+      const refreshToken = payload?.refreshToken;
 
       // Store tokens for protected routes
       if (accessToken) localStorage.setItem("token", accessToken);
@@ -52,7 +55,10 @@ const userStore = create((set, get) => ({
         { headers: { "Content-Type": "application/json" } }
       );
 
-      const { user, accessToken, refreshToken } = response.data.data;
+      const payload = response.data.data;
+      const user = payload?.user || payload;
+      const accessToken = payload?.accessToken;
+      const refreshToken = payload?.refreshToken;
 
       // Store tokens for protected routes
       if (accessToken) localStorage.setItem("token", accessToken);
