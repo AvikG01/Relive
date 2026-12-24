@@ -23,25 +23,29 @@ const AdminDashboard = () => {
     isLoading: recipientLoading 
   } = recipientRequestStore();
 
+  const donorList = Array.isArray(donorReqs) ? donorReqs : (donorReqs?.docs || []);
+  const recipientList = Array.isArray(recipientReqs) ? recipientReqs : (recipientReqs?.docs || []);
+  const combinedRequests = [...donorList, ...recipientList];
+
   // Stats data
   const stats = [
     { 
       label: 'Total Donors', 
-      value: (Array.isArray(donorReqs) ? donorReqs : (donorReqs?.docs || [])).length, 
+      value: donorList.length, 
       icon: Heart, 
       color: 'text-blue-600', 
       bg: 'bg-blue-50' 
     },
     { 
       label: 'Total Patients', 
-      value: (Array.isArray(recipientReqs) ? recipientReqs : (recipientReqs?.docs || [])).length, 
+      value: recipientList.length, 
       icon: Users, 
       color: 'text-green-600', 
       bg: 'bg-green-50' 
     },
     { 
       label: 'Pending Review', 
-      value: [...(Array.isArray(donorReqs) ? donorReqs : (donorReqs?.docs || [])), ...(Array.isArray(recipientReqs) ? recipientReqs : (recipientReqs?.docs || []))].filter(req => 
+      value: combinedRequests.filter(req => 
         req.adminConfirmation === 'pending').length, 
       icon: Clock4, 
       color: 'text-yellow-600', 
@@ -49,7 +53,7 @@ const AdminDashboard = () => {
     },
     { 
       label: 'Approved', 
-      value: [...donorReqs, ...recipientReqs].filter(req => 
+      value: combinedRequests.filter(req => 
         req.adminConfirmation === 'approved').length, 
       icon: CheckCircle2, 
       color: 'text-emerald-600', 
@@ -95,7 +99,7 @@ const AdminDashboard = () => {
 
   // Combine and filter applications
   const allApplications = [
-    ...(Array.isArray(donorReqs) ? donorReqs : (donorReqs?.docs || [])).map(req => ({
+    ...donorList.map(req => ({
       id: req._id,
       name: req.fullName || req.doner?.user?.fullName || req.recipient?.user?.fullName || "User",
       email: req.email || req.doner?.user?.email || req.recipient?.user?.email || "N/A",
@@ -107,7 +111,7 @@ const AdminDashboard = () => {
       status: req.adminConfirmation || 'Submitted',
       original: req
     })),
-    ...(Array.isArray(recipientReqs) ? recipientReqs : (recipientReqs?.docs || [])).map(req => ({
+    ...recipientList.map(req => ({
       id: req._id,
       name: req.fullName || req.doner?.user?.fullName || req.recipient?.user?.fullName || "User",
       email: req.email || req.doner?.user?.email || req.recipient?.user?.email || "N/A",
