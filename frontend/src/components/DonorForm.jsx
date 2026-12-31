@@ -26,7 +26,7 @@ export default function DonorForm() {
   const bloodTypes = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
   const handleChange = (e) => {
-    const { name, value, type } = e.target;
+    const { name, value } = e.target;
     
     if (name.startsWith("contactInfo.")) {
       // Handle nested contactInfo fields

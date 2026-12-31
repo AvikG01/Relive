@@ -12,7 +12,6 @@ const navLinks = [
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <nav className="bg-white/95 backdrop-blur-sm border-b border-gray-100 sticky top-0 z-50 shadow-sm">
@@ -52,9 +51,9 @@ const Navbar = () => {
             </div>
             
             {/* CTA Buttons */}
-            <button className="text-gray-700 hover:text-red-600 font-medium transition-colors">
-              <Link to='/signup'>SignUp</Link>
-            </button>
+            <Link to='/signup' className="text-gray-700 hover:text-red-600 font-medium transition-colors">
+              SignUp
+            </Link>
             <Link to="/role-selection" className="bg-gradient-to-r from-red-500 to-pink-600 text-white px-6 py-2 rounded-lg font-medium hover:shadow-lg hover:from-red-600 hover:to-pink-700 transition-all duration-200">
               Get Started
             </Link>
@@ -119,9 +118,13 @@ const Navbar = () => {
 
               <div className="border-t border-gray-200 pt-4">
                 <div className="space-y-3">
-                  <button className="block w-full text-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                  <Link
+                    to="/login"
+                    onClick={() => setMenuOpen(false)}
+                    className="block w-full text-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                  >
                     Sign In
-                  </button>
+                  </Link>
                   <Link to="/role-selection" className="block w-full bg-gradient-to-r from-red-500 to-pink-600 text-white text-center py-3 rounded-lg font-medium">
                     Get Started
                   </Link>

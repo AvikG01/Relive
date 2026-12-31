@@ -2,7 +2,7 @@
 import { create } from "zustand";
 import axios from "axios";
 
-const recipientStore = create((set, get) => ({
+const recipientStore = create((set) => ({
   isLoading: false,
   error: null,
   message: null,

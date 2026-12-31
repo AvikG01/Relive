@@ -6,7 +6,7 @@ import adminStore from "../store/adminStore.js";
 
 export default function AdminSignUp() {
   const navigate = useNavigate();
-  const { registerAdmin, generatePassword, message, error, isLoading } = adminStore();
+  const { registerAdmin, generatePassword } = adminStore();
 
   const [form, setForm] = useState({
     role: "",

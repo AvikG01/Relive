@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Heart, User, FileText, LogOut, Edit3, Phone, MapPin, Plus, X, Clock, CheckCircle, XCircle, AlertCircle, Eye } from "lucide-react";
 import donorStore from "../store/donorStore";
@@ -28,27 +28,8 @@ const DonorDashboard = () => {
     urgencyLevel: 'medium'
   });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const donorData = await getDonorProfile();
-        setDonor(donorData);
-        
-        // If the donor has requests, we'll fetch them one by one using their IDs
-        if (donorData.requests && donorData.requests.length > 0) {
-          await fetchDonorRequests(donorData.requests);
-        }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
-  }, [getDonorProfile]);
-
   // New function to fetch donor requests one by one using their IDs
-  const fetchDonorRequests = async (requestIds) => {
+  const fetchDonorRequests = useCallback(async (requestIds) => {
     setRequestsLoading(true);
     try {
       const requests = [];
@@ -66,7 +47,26 @@ const DonorDashboard = () => {
     } finally {
       setRequestsLoading(false);
     }
-  };
+  }, [getDonorRequestById]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const donorData = await getDonorProfile();
+        setDonor(donorData);
+        
+        // If the donor has requests, we'll fetch them one by one using their IDs
+        if (donorData.requests && donorData.requests.length > 0) {
+          await fetchDonorRequests(donorData.requests);
+        }
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, [getDonorProfile, fetchDonorRequests]);
 
   const fetchRequestById = async (requestId) => {
     setRequestDetailLoading(true);
@@ -250,7 +250,7 @@ const DonorDashboard = () => {
               </button>
               <button
                 onClick={handleCreateRequest}
-                disabled={requestLoading || !requestData.organType || !requestData.bloodGroup}
+                disabled={requestLoading || !requestData.organType || !(requestData.bloodGroup || donor?.bloodGroup)}
                 className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {requestLoading ? 'Submitting...' : 'Create Request'}
@@ -641,9 +641,7 @@ const DonorDashboard = () => {
             {/* Gender */}
             <div className="bg-purple-50 rounded-lg p-4">
               <div className="flex items-center mb-3">
-                <svg className="w-5 h-5 text-purple-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 极速赛车开奖结果 极速赛车开奖记录 极速赛车开奖直播 极速赛车开奖官网 极速赛车开奖网 极速赛车开奖历史 极速赛车开奖号码 极速赛车开奖公告 极速赛车开奖数据 极速赛车开奖视频 极速赛车开奖网站 极速赛车开奖平台 极速赛车开奖查询 极速赛车开奖结果查询 极速赛车开奖记录查询 极速赛车开奖直播查询 极速赛车开奖官网查询 极速赛车开奖网查询 极速赛车开奖历史查询 极速赛车开奖号码查询 极速赛车开奖公告查询 极速赛车开奖数据查询 极速赛车开奖视频查询 极速赛车开奖网站查询 极速赛车开奖平台查询"></path>
-                </svg>
+                <User className="w-5 h-5 text-purple-600 mr-2" />
                 <h3 className="font-semibold text-gray-800">Gender</h3>
               </div>
               <p className="text-2xl font-bold text-purple-600">

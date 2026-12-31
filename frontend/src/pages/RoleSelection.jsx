@@ -1,18 +1,9 @@
-import React, { use, useState } from 'react'
+import React from 'react'
 import { Heart, UserCheck, Shield, ArrowRight, CheckCircle } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 const RoleSelection = () => {
-  const [selectedRole, setSelectedRole] = useState(null)
-  const [hoveredRole, setHoveredRole] = useState(null)
-
-    const navigate = useNavigate();
-
-//   const handleRoleSelect = (role) => {
-//     setSelectedRole(role)
-//     // Add navigation logic here based on role
-//     console.log(`Selected role: ${role}`)
-//   }
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-red-50 via-pink-50 to-blue-50 flex items-center justify-center p-6">
@@ -35,10 +26,7 @@ const RoleSelection = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Donor Card */}
           <div
-            
-            className={`relative bg-white rounded-2xl shadow-lg p-8 cursor-pointer transition-all duration-300 border group hover:shadow-2xl ${
-              selectedRole === 'donor' ? 'border-red-600 ring-2 ring-red-200' : 'border-gray-100 hover:border-red-300'
-            }`}
+            className="relative bg-white rounded-2xl shadow-lg p-8 cursor-pointer transition-all duration-300 border border-gray-100 hover:border-red-300 group hover:shadow-2xl"
           >
             <div className="absolute -top-3 -right-3 bg-red-600 text-white text-xs px-3 py-1 rounded-full shadow-sm">Recommended</div>
             <div className="text-center">
@@ -62,10 +50,7 @@ const RoleSelection = () => {
 
           {/* Patient Card */}
           <div
-            
-            className={`bg-white rounded-2xl shadow-lg p-8 cursor-pointer transition-all duration-300 border group hover:shadow-2xl ${
-              selectedRole === 'patient' ? 'border-blue-600 ring-2 ring-blue-200' : 'border-gray-100 hover:border-blue-300'
-            }`}
+            className="bg-white rounded-2xl shadow-lg p-8 cursor-pointer transition-all duration-300 border border-gray-100 hover:border-blue-300 group hover:shadow-2xl"
           >
             <div className="text-center">
               <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -88,12 +73,7 @@ const RoleSelection = () => {
 
           {/* Admin Card */}
           <div
-            // onMouseEnter={() => setHoveredRole('admin')}
-            // onMouseLeave={() => setHoveredRole(null)}
-            // onClick={() => handleRoleSelect('admin')}
-            className={`bg-white rounded-2xl shadow-lg p-8 cursor-pointer transition-all duration-300 border group hover:shadow-2xl ${
-              selectedRole === 'admin' ? 'border-purple-600 ring-2 ring-purple-200' : 'border-gray-100 hover:border-purple-300'
-            }`}
+            className="bg-white rounded-2xl shadow-lg p-8 cursor-pointer transition-all duration-300 border border-gray-100 hover:border-purple-300 group hover:shadow-2xl"
           >
             <div className="text-center">
               <div className="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
